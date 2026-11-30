@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Dashboard - Event Ticket System</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 0; }
+        .navbar { background-color: #0f172a; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar a { color: #93c5fd; text-decoration: none; font-weight: bold; margin-left: 15px; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .event-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .badge { background-color: #dbeafe; color: #1e40af; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+        .price { font-size: 18px; font-weight: bold; color: #16a34a; margin: 10px 0; }
+        .btn-book { display: block; text-align: center; background-color: #2563eb; color: white; padding: 10px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-top: 15px; }
+        .btn-review { display: block; text-align: center; background-color: #f59e0b; color: white; padding: 8px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-top: 8px; font-size: 14px; }
+        .btn-soldout { display: block; text-align: center; background-color: #94a3b8; color: white; padding: 10px; border-radius: 5px; font-weight: bold; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div><strong>Event Ticket System</strong> | Browse Events</div>
+    <div>
+        <span th:text="'Hello, ' + ${user.name}"></span>
+        <a th:href="@{/bookings/my}">My Bookings</a>
+        <a th:href="@{/payments/my}">My Payments</a>
+        <a th:href="@{/support/my}">Help & Support</a>
+        <a th:href="@{/logout}" style="color: #f87171;">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Available Upcoming Events</h2>
+
+    <div th:if="${#lists.isEmpty(events)}" style="background: white; padding: 20px; border-radius: 8px; text-align: center; color: #64748b;">
+        No events available right now. Check back later!
+    </div>
+
+    <div class="event-grid">
+        <div class="event-card" th:each="ev : ${events}">
+            <span class="badge" th:text="${ev.category}"></span>
+            <h3 th:text="${ev.title}" style="margin: 10px 0 5px 0;"></h3>
+            <p style="color: #475569; margin: 5px 0;"><strong>Date:</strong> <span th:text="${ev.date + ' at ' + ev.time}"></span></p>
+            <p style="color: #475569; margin: 5px 0;"><strong>Venue:</strong> <span th:text="${ev.venue}"></span></p>
+            <p style="color: #475569; margin: 5px 0;"><strong>Available Seats:</strong> <span th:text="${ev.availableSeats + ' / ' + ev.totalSeats}"></span></p>
+            <div class="price" th:text="'LKR ' + ${ev.ticketPrice}"></div>
+
+            <a th:if="${ev.availableSeats > 0}" th:href="@{'/bookings/book/' + ${ev.eventId}}" class="btn-book">Book Ticket</a>
+            <span th:if="${ev.availableSeats <= 0}" class="btn-soldout">Sold Out</span>
+            <a th:href="@{'/reviews/event/' + ${ev.eventId}}" class="btn-review">Reviews & Ratings</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

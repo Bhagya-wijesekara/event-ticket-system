@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Organizer Dashboard - Event Ticket System</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 0; }
+        .navbar { background-color: #1e293b; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .navbar a { color: #f87171; text-decoration: none; font-weight: bold; }
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+        .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 25px; }
+        h2 { margin-top: 0; color: #1e293b; }
+        .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 5px; box-sizing: border-box; }
+        .btn { padding: 10px 18px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; text-decoration: none; display: inline-block; }
+        .btn-primary { background-color: #2563eb; color: white; margin-top: 15px; }
+        .btn-edit { background-color: #f59e0b; color: white; padding: 6px 12px; font-size: 13px; }
+        .btn-delete { background-color: #ef4444; color: white; padding: 6px 12px; font-size: 13px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        th { background-color: #f8fafc; color: #334155; }
+        .alert { background-color: #dcfce7; color: #166534; padding: 12px; border-radius: 5px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div><strong>Event Ticket System</strong> | Organizer Panel</div>
+    <div>
+        <span th:text="'Welcome, ' + ${user.name}" style="margin-right: 15px;"></span>
+        <a th:href="@{/logout}">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <div th:if="${param.created}" class="alert">Event created successfully!</div>
+    <div th:if="${param.updated}" class="alert">Event updated successfully!</div>
+    <div th:if="${param.deleted}" class="alert">Event deleted successfully!</div>
+
+    <!-- Create New Event Form -->
+    <div class="card">
+        <h2>Create New Event</h2>
+        <form th:action="@{/events/create}" method="post">
+            <div class="form-grid">
+                <div>
+                    <label>Event Title</label>
+                    <input type="text" name="title" placeholder="e.g., Musical Night 2026" required>
+                </div>
+                <div>
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="Concert">Concert</option>
+                        <option value="Conference">Conference</option>
+                        <option value="Workshop">Workshop</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Drama">Drama</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Date</label>
+                    <input type="date" name="date" required>
+                </div>
+                <div>
+                    <label>Time</label>
+                    <input type="time" name="time" required>
+                </div>
+                <div>
+                    <label>Venue</label>
+                    <input type="text" name="venue" placeholder="e.g., Nelum Pokuna Theatre" required>
+                </div>
+                <div>
+                    <label>Ticket Price (LKR)</label>
+                    <input type="number" step="0.01" name="ticketPrice" placeholder="1500.00" required>
+                </div>
+                <div>
+                    <label>Total Seats</label>
+                    <input type="number" name="totalSeats" placeholder="100" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary">+ Create Event</button>
+        </form>
+    </div>
+
+    <!-- My Events List -->
+    <div class="card">
+        <h2>My Events</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Date & Time</th>
+                <th>Venue</th>
+                <th>Price (LKR)</th>
+                <th>Seats (Avail/Total)</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="ev : ${myEvents}">
+                <td th:text="${ev.eventId}"></td>
+                <td th:text="${ev.title}"></td>
+                <td th:text="${ev.category}"></td>
+                <td th:text="${ev.date + ' ' + ev.time}"></td>
+                <td th:text="${ev.venue}"></td>
+                <td th:text="${ev.ticketPrice}"></td>
+                <td th:text="${ev.availableSeats + ' / ' + ev.totalSeats}"></td>
+                <td>
+                    <a th:href="@{'/events/edit/' + ${ev.eventId}}" class="btn btn-edit">Edit</a>
+                    <a th:href="@{'/events/delete/' + ${ev.eventId}}" class="btn btn-delete"
+                       onclick="return confirm('Are you sure you want to delete this event?');">Delete</a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(myEvents)}">
+                <td colspan="8" style="text-align: center; color: #64748b;">No events created yet.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
