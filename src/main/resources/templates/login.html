@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Event Ticket System</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #ffffff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .login-box { background: white; padding: 35px 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); width: 380px; text-align: center; }
+        h2 { color: #0066ff; margin-bottom: 5px; font-size: 24px; }
+        h3 { color: #555555; margin-top: 0; margin-bottom: 25px; font-weight: normal; font-size: 18px; }
+        .form-group { text-align: left; margin-bottom: 18px; }
+        label { display: block; margin-bottom: 6px; color: #333333; font-size: 14px; }
+        input { width: 100%; padding: 10px 12px; border: 1px solid #cccccc; border-radius: 5px; font-size: 14px; box-sizing: border-box; }
+        .btn-login { width: 100%; padding: 11px; background-color: #0066ff; color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+        .btn-login:hover { background-color: #0052cc; }
+        .register-link { margin-top: 20px; font-size: 14px; color: #333333; }
+        .register-link a { color: #0066ff; text-decoration: none; }
+        .alert-error { background-color: #fee2e2; color: #991b1b; padding: 10px; border-radius: 5px; font-size: 13px; margin-bottom: 15px; }
+        .alert-success { background-color: #dcfce7; color: #166534; padding: 10px; border-radius: 5px; font-size: 13px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Event Ticket System</h2>
+    <h3>Sign In</h3>
+
+    <div th:if="${param.error}" class="alert-error">Invalid email or password!</div>
+    <div th:if="${param.registered}" class="alert-success">Registration successful! Please login.</div>
+    <div th:if="${param.logout}" class="alert-success">Logged out successfully.</div>
+
+    <form th:action="@{/login}" method="post">
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="btn-login">Login</button>
+    </form>
+
+    <div class="register-link">
+        Don't have an account? <a th:href="@{/register}">Register here</a>
+    </div>
+</div>
+
+</body>
+</html>
